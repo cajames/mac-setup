@@ -10,7 +10,7 @@ DOTFILE_BACKUP_DIR=""
 HOMEBREW_INSTALL_COMMIT="b9990527570f7e07d5393f37447b8293ec0a78de"
 GVM_INSTALL_COMMIT="dd652539fa4b771840846f8319fad303c7d0a8d2"
 STARSHIP_VERSION="1.26.0"
-NEOVIM_VERSION="0.12.4"
+NEOVIM_VERSION="0.12.6"
 LAZYGIT_VERSION="0.64.1"
 LAZYDOCKER_VERSION="0.25.2"
 EZA_VERSION="0.23.5"
@@ -316,7 +316,7 @@ install_neovim_linux() {
     installed_minor="$(nvim --version | sed -nE '1s/.*v0\.([0-9]+).*/\1/p')"
     installed_minor="${installed_minor:-0}"
   fi
-  if ((installed_minor >= 10)); then
+  if ((installed_minor >= 12)); then
     printf '  neovim already recent enough\n'
     return
   fi
@@ -460,7 +460,7 @@ setup_linux() {
   "${SUDO[@]}" apt-get update
   "${SUDO[@]}" apt-get install -y \
     build-essential ca-certificates curl fd-find fzf gh git golang-go jq \
-    ripgrep xz-utils zoxide zsh
+    ripgrep unzip xz-utils zoxide zsh
 
   install_node_linux
 
