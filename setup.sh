@@ -155,6 +155,19 @@ install_oh_my_zsh() {
   ln -s "$repository" "$HOME/.oh-my-zsh"
 }
 
+set_login_shell_zsh() {
+  local zsh_path user
+  zsh_path="$(command -v zsh)"
+  user="$(id -un)"
+
+  if [[ "$(getent passwd "$user" | cut -d: -f7)" == "$zsh_path" ]]; then
+    printf '  zsh already the login shell\n'
+    return
+  fi
+  "${SUDO[@]}" chsh -s "$zsh_path" "$user"
+  printf '  login shell set to %s (applies to new logins)\n' "$zsh_path"
+}
+
 install_cask() {
   local cask="$1"
   shift
@@ -473,6 +486,7 @@ setup_linux() {
 
   section "Shell"
   install_oh_my_zsh
+  set_login_shell_zsh
 
   section "Starship"
   install_starship_linux
@@ -514,6 +528,4 @@ if [[ "$PLATFORM" == "macos" ]]; then
     printf 'Run: chsh -s /bin/zsh\n'
   fi
   printf 'Log out and back in for system changes to take effect.\n'
-elif [[ "$SHELL" != "$(command -v zsh)" ]]; then
-  printf "Run: chsh -s '%s'\n" "$(command -v zsh)"
 fi
